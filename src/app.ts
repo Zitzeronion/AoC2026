@@ -57,17 +57,8 @@ export async function main(): Promise<string[]> {
      console.log(res2)
     }
     
-
-    /*
-    const product = Object.values(sorted)
-    .slice(start, end)
-    .reduce((result, value) => result * value, 1);
-    console.log(product); // 3 * 4 = 12
-    */
     // The lines remain available here for further processing.
-    return lines;
-    
-    
+    return lines;   
 }
 
 main().catch((error: unknown) => {
