@@ -1,0 +1,25 @@
+{
+  "name": "aoc2026",
+  "version": "1.0.0",
+  "description": "Advent of code with Typescrip",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zitzeronion/AoC2026.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Zitzeronion/AoC2026/issues"
+  },
+  "homepage": "https://github.com/Zitzeronion/AoC2026#readme",
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^7.0.2"
+  }
+}
