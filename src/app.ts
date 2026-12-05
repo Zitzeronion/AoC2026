@@ -19,7 +19,7 @@ export async function main(): Promise<string[]> {
   // const path = "vbgyor"
   // const path = "vvvvvv"
   
-
+  console.log("For start 1")
   const program = lines[0] ?? "";
   const colors = "roygbv";
   const repeated = colors.repeat(100000)
@@ -36,6 +36,39 @@ export async function main(): Promise<string[]> {
     console.log(way, curr_pos, waypoint)
   }
 
+  console.log("For star 2")
+  const order = "rvbgyo"
+  const sorted = [...program] 
+    .sort((a, b) => order.indexOf(a) - order.indexOf(b))
+    .join("");
+
+  console.log(sorted);
+
+  const counts: Record<string, number> = {};
+  for (const char of sorted) {
+    counts[char] = (counts[char] ?? 0) + 1;
+  }
+  console.log(counts)
+  const reds = counts["r"];
+  const orgs = counts["o"];
+  const yels = counts["y"];
+  const gres = counts["g"];
+  const blus = counts["b"];
+  const vils = counts["v"];
+  // All reds with distance 6 to each other
+  var distance = (reds ?? 0) * 6;
+  // All violetts with distance 6 to each other but the first one is one short r - v
+  distance = distance + (vils ?? 0) * 6 - 1; 
+  // All blues - none in my input
+  // All greens but with 2 short, because v - g is distance 4
+  distance = distance + (gres ?? 0) * 6 - 2;
+  // All yellows
+  distance = distance + (yels ?? 0) * 6 - 1;
+  // All oranges
+  distance = distance + (orgs ?? 0) * 6 - 1; 
+
+  console.log(distance)
+  
     // The lines remain available here for further processing.
     return lines;   
 }
