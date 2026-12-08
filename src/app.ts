@@ -4,7 +4,7 @@ import { createInterface } from "node:readline";
 
 export async function main(): Promise<string[][]> {
   const reader = createInterface({
-    input: createReadStream("./day03/exampleinput03.txt", "utf8"),
+    input: createReadStream("./day03/input03.txt", "utf8"),
     crlfDelay: Infinity,
   });
   const grid: string[][] = [];
@@ -21,8 +21,16 @@ export async function main(): Promise<string[][]> {
     for (let j=0; j<grid.length; j++) {
       if (grid[i]?.[j] === "#") {
         console.log("At point:", i, j)
+        for (let k=i+1; k<grid.length; k++) {
+          const dist = k - i;
+          if (grid[k]?.[j] === "#" && grid[i]?.[j+dist] === "#" && grid[k]?.[j+dist] === "#") {
+            console.log(i, j, k)
+            squares = squares + 1;
+          }
+        }
       } 
     }
+    console.log("Found in row", i,"squares", squares);
   }
 
 
