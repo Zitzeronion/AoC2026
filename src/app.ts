@@ -32,6 +32,24 @@ export async function main(): Promise<string[][]> {
     }
     console.log("Found in row", i,"squares", squares);
   }
+  // star 2
+  for (let i=0; i<grid.length; i++) {
+    for (let j=0; j<grid.length; j++) {
+      if (grid[i]?.[j] === "#") {
+        for (let k=i+1; k<grid.length; k++) {
+          const dist_x = k - i;
+          for (let l=j+1; l<grid.length; l++) {
+            const dist_y = l-j;
+            if (grid[k]?.[l] === "#" && grid[i-dist_y]?.[j+dist_x] === "#" && grid[i-dist_y+dist_x]?.[j+dist_x+dist_y] === "#") {
+              console.log(i, j, k)
+              squares = squares + 1;
+            }
+          }
+        }
+      } 
+    }
+    console.log("Found in row", i,"squares", squares);
+  }
 
 
 
